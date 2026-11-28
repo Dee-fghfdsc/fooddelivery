@@ -1,51 +1,52 @@
+using System.Text.Json.Serialization;
+using FoodDelivery.Core.Interfaces;
 using FoodDelivery.Core.Security;
 using FoodDelivery.Data;
-using Microsoft.EntityFrameworkCore;
-using FoodDelivery.Core.Interfaces;
 using FoodDelivery.Data.Repositories;
+using Microsoft.EntityFrameworkCore;
 
 var builder = WebApplication.CreateBuilder(args);
 
-// База данных SQLite
+// База данных
 string connectionString = builder.Configuration.GetConnectionString("Default")
     ?? "Data Source=fooddelivery.db";
-
-builder.Services.AddScoped<IClientRepository, ClientRepository>();
-builder.Services.AddScoped<IOrderRepository, OrderRepository>();
-builder.Services.AddScoped<IUserRepository, UserRepository>();
-
 builder.Services.AddDbContext<AppDbContext>(options =>
     options.UseSqlite(connectionString));
 
+// Модули: репозитории и безопасность
+builder.Services.AddScoped<IClientRepository, ClientRepository>();
+builder.Services.AddScoped<IOrderRepository, OrderRepository>();
+builder.Services.AddScoped<IUserRepository, UserRepository>();
 builder.Services.AddSingleton<IPasswordHasher, Pbkdf2PasswordHasher>();
 
-builder.Services.AddControllers();
+// Web API и Swagger
+builder.Services.AddControllers()
+    .AddJsonOptions(o => o.JsonSerializerOptions.Converters.Add(new JsonStringEnumConverter()));
+builder.Services.AddEndpointsApiExplorer();
+builder.Services.AddSwaggerGen();
 
 var app = builder.Build();
 
-// Применяем миграции и заполняем пустую базу при запуске
+// Применяем миграции при запуске
 using (var scope = app.Services.CreateScope())
 {
     var db = scope.ServiceProvider.GetRequiredService<AppDbContext>();
-    db.Database.Migrate(); // Создает базу, если её нет
+    db.Database.Migrate();
+    DbInitializer.Seed(db, scope.ServiceProvider.GetRequiredService<IPasswordHasher>());
+}
 
-    // Запускаем заполнение данными
-    var hasher = scope.ServiceProvider.GetRequiredService<IPasswordHasher>();
-    DbInitializer.Seed(db, hasher);
+// Включаем Swagger в режиме разработки
+if (app.Environment.IsDevelopment())
+{
+    app.UseSwagger();
+    app.UseSwaggerUI();
 }
 
 app.UseHttpsRedirection();
 app.UseAuthorization();
 app.MapControllers();
-app.MapGet("/api/debug/orders", async (IOrderRepository repo) =>
-{
-    var orders = await repo.GetAllAsync(new OrderFilter());
-    return orders.Select(o => new {
-        o.Id,
-        o.Status,
-        Client = o.Client?.FullName,
-        Courier = o.Courier?.FullName,
-        Cook = o.Cook?.FullName
-    });
-});
+
 app.Run();
+
+// Нужен для интеграционных тестов
+public partial class Program { }
