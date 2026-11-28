@@ -1,3 +1,4 @@
+using FoodDelivery.Api.Infrastructure;
 using System.Text.Json.Serialization;
 using FoodDelivery.Core.Interfaces;
 using FoodDelivery.Core.Security;
@@ -24,8 +25,10 @@ builder.Services.AddControllers()
     .AddJsonOptions(o => o.JsonSerializerOptions.Converters.Add(new JsonStringEnumConverter()));
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
-
+builder.Services.AddExceptionHandler<GlobalExceptionHandler>();
+builder.Services.AddProblemDetails();
 var app = builder.Build();
+app.UseExceptionHandler();
 
 // Применяем миграции при запуске
 using (var scope = app.Services.CreateScope())

@@ -1,6 +1,8 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using FoodDelivery.Core.Exceptions;
 using FoodDelivery.Core.Entities;
+using FoodDelivery.Core.Exceptions;
 using FoodDelivery.Core.Interfaces;
+using Microsoft.AspNetCore.Mvc;
 
 namespace FoodDelivery.Api.Controllers;
 
@@ -37,7 +39,7 @@ public class OrdersController : ControllerBase
     public async Task<ActionResult<Order>> GetById(int id)
     {
         var order = await _orders.GetByIdAsync(id);
-        if (order == null) return NotFound();
+        if (order == null) throw new NotFoundException($"Объект «Заказ» с идентификатором {id} не найден.");
         return Ok(order);
     }
 

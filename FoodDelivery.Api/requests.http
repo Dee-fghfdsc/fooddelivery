@@ -1,1 +1,69 @@
-# For more info on HTTP files go to https://aka.ms/vs/httpfile
+@baseUrl = http://localhost:5001
+
+### 1. Список заказов
+GET {{baseUrl}}/api/orders
+
+### 2. Заказы в статусе "Готовится" (Cooking)
+GET {{baseUrl}}/api/orders?status=Cooking
+
+### 3. Создание клиента (валидные данные)
+POST {{baseUrl}}/api/clients
+Content-Type: application/json
+
+{
+  "fullName": "Тестов Тест Тестович",
+  "phone": "+79123456789",
+  "email": null
+}
+
+### 4. Создание клиента (ошибки валидации - ожидаем 400)
+POST {{baseUrl}}/api/clients
+Content-Type: application/json
+
+{
+  "fullName": "Т",
+  "phone": "",
+  "email": "bad"
+}
+
+### 5. Создание заказа
+POST {{baseUrl}}/api/orders
+Content-Type: application/json
+
+{
+  "clientId": 1,
+  "deliveryAddress": "ул. Пушкина, д. 1",
+  "orderDetails": "Пицца Маргарита, Сок",
+  "status": "New",
+  "totalCost": 1200
+}
+
+### 6. Назначение курьера (id=4) на заказ (id=1)
+PUT {{baseUrl}}/api/orders/1/courier
+Content-Type: application/json
+
+{
+  "courierId": 4
+}
+
+### 7. Смена статуса заказа (id=1) на "Delivering"
+PUT {{baseUrl}}/api/orders/1/status
+Content-Type: application/json
+
+{
+  "status": "Delivering"
+}
+
+### 8. Недопустимый переход статуса (ожидаем 400)
+PUT {{baseUrl}}/api/orders/1/status
+Content-Type: application/json
+
+{
+  "status": "New"
+}
+
+### 9. Несуществующий заказ (id=999) (ожидаем 404)
+GET {{baseUrl}}/api/orders/999
+
+### 10. Несуществующий клиент (id=999) (ожидаем 404)
+GET {{baseUrl}}/api/clients/999

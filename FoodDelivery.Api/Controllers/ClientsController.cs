@@ -1,4 +1,5 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using FoodDelivery.Core.Exceptions;
+using Microsoft.AspNetCore.Mvc;
 using FoodDelivery.Core.Entities;
 using FoodDelivery.Core.Interfaces;
 
@@ -29,7 +30,8 @@ public class ClientsController : ControllerBase
     {
         var client = await _clients.GetByIdAsync(id);
         if (client == null)
-            return NotFound();
+            throw new NotFoundException($"Клиент с идентификатором {id} не найден.");
+
 
         return Ok(client);
     }
