@@ -1,0 +1,14 @@
+# Отчет по тестированию API (FoodDelivery)
+
+ Запрос | Ожидаемый код | Фактический код | Вывод |
+--------|---------------|-----------------|-------|
+ GET /api/orders | 200 OK | 200 OK | Успешно получен список заказов |
+ GET /api/orders?status=Cooking | 200 OK | 200 OK | Успешно получен отфильтрованный список |
+ POST /api/clients (валидные данные) | 201 Created | 201 Created | Клиент успешно создан |
+ POST /api/clients (невалидные данные) | 400 Bad Request | 500 Internal Server Error | **Дефект:** Отсутствует валидация входных данных |
+ POST /api/orders | 201 Created | 201 Created | Заказ успешно создан |
+ PUT /api/orders/1/courier | 200 OK | 200 OK | Курьер успешно назначен |
+ PUT /api/orders/1/status (Delivering) | 200 OK | 200 OK | Статус успешно изменен |
+ PUT /api/orders/1/status (недопустимый переход) | 400 Bad Request | 200 OK | **Дефект:** Нет проверки бизнес-логики переходов |
+ GET /api/orders/999 (несуществующий) | 404 Not Found | 404 Not Found | Корректная обработка отсутствия записи |
+ GET /api/clients/999 (несуществующий) | 404 Not Found | 404 Not Found | Корректная обработка отсутствия записи |
