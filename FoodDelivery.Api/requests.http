@@ -62,8 +62,28 @@ Content-Type: application/json
   "status": "New"
 }
 
-### 9. Несуществующий заказ (id=999) (ожидаем 404)
+### 9. Несуществующий заказ (id=999) 
 GET {{baseUrl}}/api/orders/999
 
-### 10. Несуществующий клиент (id=999) (ожидаем 404)
+### 10. Несуществующий клиент (id=999) 
 GET {{baseUrl}}/api/clients/999
+
+  ### 11. Создание клиента с телефоном, который уже есть
+POST {{baseUrl}}/api/clients
+Content-Type: application/json
+
+{
+  "fullName": "Дубликат Дубликатович",
+  "phone": "+79123456789",
+  "email": null
+}
+
+### 12. Повторное создание клиента с тем же телефоном 
+POST {{baseUrl}}/api/clients
+Content-Type: application/json
+
+{
+  "fullName": "Еще Один Дубликат",
+  "phone": "+79123456789",
+  "email": null
+}

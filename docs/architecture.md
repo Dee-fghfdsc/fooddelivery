@@ -43,3 +43,14 @@ FoodDelivery/
 
 ![Модули](modules.png)
 ![Классы](classes.png)
+
+Таблица обработки исключений
+
+| Исключение | Где возникает | Код HTTP | Что видит пользователь | Уровень в журнале |
+|---|---|---|---|---|
+| Ошибка валидации DTO | [ApiController] | 400 | список ошибок по полям | – |
+| BusinessRuleException | сервисы Core | 400 | текст правила | Warning |
+| AuthenticationFailedException | AuthService | 401 | «Неверный логин или пароль» | Warning |
+| NotFoundException | сервисы Core | 404 | «Объект ... не найден» | Warning |
+| DbUpdateException | EF Core / SQLite | 409 | общее сообщение о конфликте | Warning |
+| Любое другое | где угодно | 500 | «Обратитесь к администратору» | Error со стеком |
