@@ -19,4 +19,11 @@ public class ExchangeController : ControllerBase
     [HttpPost("clients/import")]
     public Task<ImportResultDto> ImportClients(ImportCsvDto dto) =>
         _service.ImportClientsAsync(dto.Content);
+
+    [HttpGet("orders/export")]
+    public async Task<ActionResult> ExportOrders([FromQuery] string format = "csv")
+    {
+        var file = await _service.ExportOrdersAsync(format);
+        return File(file.Content, file.ContentType, file.FileName);
+    }
 }

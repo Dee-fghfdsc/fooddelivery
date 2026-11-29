@@ -107,3 +107,12 @@ POST {{baseUrl}}/api/exchange/clients/import
 Content-Type: application/json
 
 { "content": "Смирнов Алексей;+79001112233" }
+
+  ### 16. Экспорт в XML
+GET {{baseUrl}}/api/exchange/orders/export?format=xml
+
+### 17. Неподдерживаемый формат (должна быть ошибка 400)
+GET {{baseUrl}}/api/exchange/orders/export?format=pdf
+
+### 18. Экспорт в CSV (откроется файл)
+GET {{baseUrl}}/api/exchange/orders/export?format=csv
