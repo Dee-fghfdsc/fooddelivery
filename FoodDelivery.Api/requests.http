@@ -87,3 +87,23 @@ Content-Type: application/json
   "phone": "+79123456789",
   "email": null
 }
+
+### 13. Импорт клиентов (ожидается: imported 6, skipped 4)
+POST {{baseUrl}}/api/exchange/clients/import
+Content-Type: application/json
+
+{
+  "content": "ФИО;Телефон;Email\nСмирнов Алексей Петрович;+7 900 111-22-33;smirnov@example.com\nКузнецова Мария Ивановна;8 (900) 222-33-44;kuznetsova@example.com\nЛи;+7 900 333-44-55;\nОрлов Денис;123;orlov@example.com\nПопова Анна Сергеевна;89001112233;popova@example.com\nВасильев Игорь Олегович;+79004445566;vasiliev-no-at\nФёдорова Ольга;+7 900 555-66-77;fedorova@example.com\nНиколаев Пётр Павлович;9006667788;\nТихонов Сергей\nБелова Ирина Андреевна;+7 900 777-88-99;belova@example.com"
+}
+
+### 14. Повторный импорт (ожидается: imported 0, телефон уже в базе)
+POST {{baseUrl}}/api/exchange/clients/import
+Content-Type: application/json
+
+{ "content": "ФИО;Телефон;Email\nСмирнов Алексей Петрович;+7 900 111-22-33;" }
+
+### 15. Файл без заголовка (ожидается ошибка заголовка)
+POST {{baseUrl}}/api/exchange/clients/import
+Content-Type: application/json
+
+{ "content": "Смирнов Алексей;+79001112233" }

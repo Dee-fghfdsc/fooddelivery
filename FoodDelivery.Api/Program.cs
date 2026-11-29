@@ -1,3 +1,4 @@
+using FoodDelivery.Core.Exchange;
 using FoodDelivery.Api.Infrastructure;
 using System.Text.Json.Serialization;
 using FoodDelivery.Core.Interfaces;
@@ -19,6 +20,7 @@ builder.Services.AddScoped<IClientRepository, ClientRepository>();
 builder.Services.AddScoped<IOrderRepository, OrderRepository>();
 builder.Services.AddScoped<IUserRepository, UserRepository>();
 builder.Services.AddSingleton<IPasswordHasher, Pbkdf2PasswordHasher>();
+builder.Services.AddScoped<ExchangeService>();
 
 // Web API è Swagger
 builder.Services.AddControllers()
